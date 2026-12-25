@@ -253,6 +253,13 @@ header h1{font-size:26px}
 
 <button class="buy" type="button" onclick="buyNow()">BUY NOW</button>
 
+<button type="button" onclick="askExcelWhatsApp()"
+style="background:#16834b;color:white;width:100%;
+margin-top:12px;font-size:17px;padding:14px;
+border-radius:7px;">
+ASK FOR SELECTED EXCEL SHEETS IN WHATSAPP
+</button>
+
 <p id="paymentStatus"></p>
 </div>
 
@@ -460,6 +467,38 @@ alert(error.message);
 }
 
 }
+  function askExcelWhatsApp() {
+
+  if (selected.size === 0) {
+    alert("Please select at least one Excel sheet.");
+    return;
+  }
+
+  let total = 0;
+  let message = "Hello, I want to purchase these selected Excel sheets:\n\n";
+
+  selected.forEach((price, id) => {
+
+    const button = document.querySelector(
+      '.select-btn[data-id="' + id + '"]'
+    );
+
+    const name = button.closest(".card")
+      .querySelector("h3").textContent.trim();
+
+    total += price;
+
+    message += name + " - ₹" + price + "\n";
+  });
+
+  message += "\nTotal Amount: ₹" + total.toLocaleString("en-IN");
+  message += "\n\nPlease share payment details.";
+
+  const url = "https://wa.me/918144138209?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+  }
 
 </script>
 
